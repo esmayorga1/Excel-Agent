@@ -1,0 +1,30 @@
+# Secretos y configuración local
+.env
+
+# Entorno virtual
+.venv/
+
+# Cachés de Python y pruebas
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Archivos Excel, workspaces y checkpoints SQLite locales
+data/input/*.xlsx
+data/output/*.xlsx
+data/workspaces/
+data/checkpoints/
+
+# Frontend React / Vite
+frontend/node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# Editores / sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
