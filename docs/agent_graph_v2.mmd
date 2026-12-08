@@ -1,0 +1,30 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	profile_workspace(profile_workspace)
+	planner(planner)
+	predial_cleaning_subgraph(predial_cleaning_subgraph)
+	executor(executor)
+	tools(tools<hr/><small><em>__tools = list_workspace_files, query_excel_sql, export_query_to_excel, compare_excel_files, join_excel_files, deduplicate_excel_file</em></small>)
+	verifier(verifier)
+	responder(responder)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> profile_workspace;
+	executor -.-> tools;
+	executor -. &nbsp;verify&nbsp; .-> verifier;
+	planner -. &nbsp;execute&nbsp; .-> executor;
+	planner -. &nbsp;subgraph&nbsp; .-> predial_cleaning_subgraph;
+	planner -. &nbsp;direct&nbsp; .-> responder;
+	predial_cleaning_subgraph --> verifier;
+	profile_workspace --> planner;
+	tools --> executor;
+	verifier -. &nbsp;retry&nbsp; .-> executor;
+	verifier -. &nbsp;respond&nbsp; .-> responder;
+	responder --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc
